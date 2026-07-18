@@ -52,7 +52,6 @@ namespace Tanks
 
         public override void OnAction()
         {
-            // СТАРТ ИГРЫ
             if (!gameStarted && currentState is ShowTextState)
             {
                 gameStarted = true;
@@ -64,7 +63,6 @@ namespace Tanks
                 return;
             }
 
-            // GAME OVER → РЕСТАРТ
             if (isGameOver && currentState is GameplayState && gameplayState.ShowGameOverScreen())
             {
                 isGameOver = false;
@@ -76,7 +74,6 @@ namespace Tanks
                 return;
             }
 
-            // В ИГРЕ → ВЫСТРЕЛ
             if (currentState is GameplayState && gameplayState.player.IsAlive)
             {
                 gameplayState.player.Shoot();

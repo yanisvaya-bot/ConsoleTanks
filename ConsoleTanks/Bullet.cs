@@ -35,7 +35,6 @@ namespace Tanks.Entities
         {
             if (!IsAlive) return;
 
-            // Проверка: враг на текущей позиции пули (в упор)
             foreach (var entity in entities)
             {
                 if (entity == Owner || !entity.IsAlive) continue;
@@ -47,7 +46,6 @@ namespace Tanks.Entities
                 }
             }
 
-            // Движение пули
             switch (Direction)
             {
                 case Tank.Direction.Up: Y--; break;
@@ -89,7 +87,6 @@ namespace Tanks.Entities
 
         public void TakeDamage(int damage)
         {
-            // Пули не получают урон
         }
     }
 }

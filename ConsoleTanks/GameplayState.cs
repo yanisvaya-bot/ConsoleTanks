@@ -42,7 +42,6 @@ namespace Tanks.States
             showGameOverScreen = false;
             gameOverTimer = 0f;
 
-            // Находим свободное место для игрока
             int playerX = -1, playerY = -1;
             for (int y = 1; y < 5; y++)
             {
@@ -64,14 +63,11 @@ namespace Tanks.States
                 playerY = 2;
             }
 
-            // Игрок с 5 жизнями
             player = new Tank(playerX, playerY, true, 0.15f, 0.3f, 1, 2, map, entities, bullets, 5);
             entities.Add(player);
 
-            // Количество врагов
             int enemyCount = 2 + level;
 
-            // Спавн врагов по всей карте
             List<(int x, int y)> freePositions = new List<(int, int)>();
 
             for (int y = 1; y < map.Height - 1; y++)

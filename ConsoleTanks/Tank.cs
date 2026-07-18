@@ -116,7 +116,6 @@ namespace Tanks.Entities
                     break;
             }
 
-            // Если стена прямо перед танком — разрушаем её сразу
             if (map.IsSolidWall(wallX, wallY) || map.IsDamagedWall(wallX, wallY))
             {
                 map.HitWall(wallX, wallY);
@@ -124,7 +123,6 @@ namespace Tanks.Entities
                 return;
             }
 
-            // Если стены нет — создаём пулю
             var bullet = new Bullet(bulletX, bulletY, CurrentDirection, Damage, BulletSpeed, map, entities, this);
             bullets.Add(bullet);
             shootCooldown = ShootDelay;
